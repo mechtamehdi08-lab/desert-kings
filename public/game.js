@@ -1,6 +1,6 @@
 const socket=io();const $=id=>document.getElementById(id);let roomCode=null,mySlot=null,lastState=null,pendingBuild=null;
 const canvas=$("world"),ctx=canvas.getContext("2d");let cam={x:0,y:0,zoom:1},drag=null,hover=null;
-const TILE=42,MAP_W=32,MAP_H=24;
+const TILE=42,MAP_W=32,MAP_H=24;\n// Draw a world preview immediately; the multiplayer state will replace it after room start.\nif(window.DKWorld){lastState={players:[]};drawMap();}
 function name(){return $("playerName").value.trim()||"حاكم جديد"}
 socket.on("connect",()=>{$("connection").textContent="متصل بالخادم";$("connection").style.color="#9be0a4"});socket.on("disconnect",()=>{$("connection").textContent="انقطع الاتصال"});
 function showRoom(d){roomCode=d.code;mySlot=d.state.players.find(p=>p.id===socket.id)?.slot||1;$("roomInfo").hidden=false;$("code").textContent=roomCode;render(d.state)}
